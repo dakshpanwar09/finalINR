@@ -14,12 +14,12 @@
             <div class="logo">INR Tech Solution</div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="pages/about.html">About Us</a></li>
                 <li><a href="pages/products.html">Products</a></li>
                 <li><a href="pages/applications.html">Applications</a></li>
                 <li><a href="pages/custom-solutions.html">Custom Solutions</a></li>
                 <li><a href="pages/quality-assurance.html">Quality Assurance</a></li>
                 <li><a href="pages/contact.html">Contact Us</a></li>
+                <li><a href="#" id="request-quote-btn" class="highlight">Request Quote</a></li>
             </ul>
             <div class="menu-toggle">
                 <span></span>
@@ -69,7 +69,72 @@
             <br>
             <a href="pages/about.html" class="cta-button" style="margin-top: 50px;">Learn More About Us</a>
         </section>
+
+        <section class="section about-section" id="about">
+            <h1>About INR Tech Solution</h1>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>INR Tech Solution was founded with a vision to provide laboratories worldwide with the highest quality microscope slides and laboratory glassware. With years of experience in the field, we have become a trusted partner for research institutions, diagnostic labs, and universities across India and internationally.</p>
+
+                    <h2>Our Mission</h2>
+                    <p>Our mission is to deliver superior charged microscope slides that enhance the accuracy and reliability of laboratory diagnostics and research. We are committed to innovation, quality, and customer satisfaction, ensuring that our products meet the stringent requirements of modern laboratories.</p>
+
+                    <h2>Why Choose INR Tech Solution?</h2>
+                    <ul>
+                        <li><strong>Specialized Expertise:</strong> Focused on charged microscope slides with surface treatments for optimal specimen adhesion.</li>
+                        <li><strong>Quality Assurance:</strong> Rigorous quality control processes and adherence to international standards.</li>
+                        <li><strong>Reliable Supply:</strong> Fast turnaround and dependable shipping to labs worldwide.</li>
+                        <li><strong>Custom Solutions:</strong> Tailored products and packaging to meet specific laboratory needs.</li>
+                        <li><strong>Customer Support:</strong> Dedicated team ready to assist with product selection and technical queries.</li>
+                    </ul>
+
+                    <p>At INR Tech Solution, we understand the critical role of well-prepared slides in diagnostic accuracy and research outcomes. Our charged slides are engineered to maximize tissue adhesion, minimize detachment, and ensure reproducible staining results.</p>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Quote Request Modal -->
+    <div id="quote-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Request a Quote</h2>
+            <form class="quote-form">
+                <div class="form-group">
+                    <label for="quote-name">Name *</label>
+                    <input type="text" id="quote-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="quote-email">Email *</label>
+                    <input type="email" id="quote-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="quote-organization">Organization</label>
+                    <input type="text" id="quote-organization" name="organization">
+                </div>
+                <div class="form-group">
+                    <label for="quote-product">Product of Interest</label>
+                    <select id="quote-product" name="product">
+                        <option value="">Select a product</option>
+                        <option value="charged-slides">Charged Adhesion Slides</option>
+                        <option value="frosted-slides">Frosted End Slides</option>
+                        <option value="custom-coated">Custom Coated Slides</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quote-quantity">Quantity</label>
+                    <input type="number" id="quote-quantity" name="quantity" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="quote-message">Additional Details</label>
+                    <textarea id="quote-message" name="message"></textarea>
+                </div>
+                <button type="submit" class="submit-button">Submit Request</button>
+            </form>
+        </div>
+    </div>
 
     <footer>
         <div class="footer-content">
@@ -80,7 +145,7 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="pages/about.html">About Us</a></li>
+                    <li><a href="#about">About Us</a></li>
                     <li><a href="pages/products.html">Products</a></li>
                     <li><a href="pages/applications.html">Applications</a></li>
                     <li><a href="pages/custom-solutions.html">Custom Solutions</a></li>

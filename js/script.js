@@ -8,6 +8,40 @@ document.addEventListener('DOMContentLoaded', function() {
             navLinks.classList.toggle('active');
         });
     }
+
+    // Modal functionality
+    const modal = document.getElementById('quote-modal');
+    const btn = document.getElementById('request-quote-btn');
+    const span = document.getElementsByClassName('close')[0];
+
+    if (btn && modal) {
+        btn.onclick = function() {
+            modal.style.display = 'block';
+        }
+    }
+
+    if (span && modal) {
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // Form submission (basic handling)
+    const quoteForm = document.querySelector('.quote-form');
+    if (quoteForm) {
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your quote request! We will get back to you soon.');
+            modal.style.display = 'none';
+            quoteForm.reset();
+        });
+    }
 });
 
 // Smooth scrolling for anchor links
