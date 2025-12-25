@@ -10,6 +10,9 @@ body {
     line-height: 1.6;
     color: #333;
     background-color: #f8f9fa;
+    max-width: 100%;
+    overflow-x: hidden; /* prevent horizontal scroll from small negative margins */
+    -webkit-overflow-scrolling: touch;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -53,13 +56,21 @@ nav {
     gap: 0.5rem;
 }
 
-/* Nudge logo image slightly left and increase its visual size */
+/* Logo responsiveness and safe edge spacing */
 .logo-img {
-    height: 1.8em; /* larger */
+    height: 1.95em; /* slightly larger on desktop */
     width: auto;
     display: block;
-    margin-left: -0.4rem; /* shift left */
-    transform: translateX(-2px);
+    margin-left: -1.2rem; /* shift left on desktop but stay visible */
+    transform: translateX(-10px);
+}
+
+@media (max-width: 1024px) {
+    .logo-img {
+        height: 1.6em;
+        margin-left: -0.8rem;
+        transform: translateX(-6px);
+    }
 }
 
 @media (max-width: 768px) {
@@ -68,18 +79,24 @@ nav {
     }
     .logo-img {
         height: 1.4em;
-        margin-left: -0.2rem;
-        transform: translateX(-1px);
+        margin-left: -0.4rem;
+        transform: translateX(-3px);
     }
 }
 
 @media (max-width: 480px) {
     .logo-img {
-        height: 1.2em;
-        margin-left: -0.15rem;
-        transform: translateX(-1px);
+        height: 1.1em;
+        margin-left: 0; /* avoid overlap */
+        transform: none;
     }
-}
+
+    /* Ensure nav padding keeps content visible on tiny screens */
+    nav {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+} 
 
 .nav-links {
     list-style: none;
@@ -213,6 +230,7 @@ nav {
     background-image: url('../images/hero.jpg');
     background-size: cover;
     background-position: center;
+    min-height: 320px;
     height: 60vh;
     display: flex;
     align-items: center;
@@ -220,6 +238,7 @@ nav {
     text-align: center;
     color: white;
     position: relative;
+    padding: 2rem 1rem;
 }
 
 .hero::before {
@@ -237,6 +256,27 @@ nav {
     z-index: 1;
     max-width: 800px;
     padding: 2rem;
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: auto;
+        min-height: 280px;
+        padding: 3rem 1rem;
+        align-items: flex-end;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-content {
+        padding: 1rem;
+    }
 }
 
 .hero h1 {
@@ -582,6 +622,14 @@ footer {
 
 .about-content p {
     line-height: 1.7;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Prevent long words or unbroken text from pushing containers wider */
+p, li {
+    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {
